@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "transactions": 414,
+    "median_price": 38.45,
+    "mean_price": 37.98,
+    "date_min": 2012.6666667,
+    "date_max": 2013.5833333
+  },
+  "groups": [
+    {
+      "mrt_band": "Under 500 m",
+      "transactions": 211,
+      "mean_unit_price": 46.24,
+      "mean_age": 16.7
+    },
+    {
+      "mrt_band": "500\u20131499 m",
+      "transactions": 104,
+      "mean_unit_price": 34.72,
+      "mean_age": 21.2
+    },
+    {
+      "mrt_band": "1500 m or more",
+      "transactions": 99,
+      "mean_unit_price": 23.81,
+      "mean_age": 16.1
+    }
+  ],
+  "analysis_sql": "\nSELECT CASE WHEN distance<500 THEN 'Under 500 m' WHEN distance<1500 THEN '500\u20131499 m' ELSE '1500 m or more' END AS mrt_band,\n    COUNT(*) AS transactions,ROUND(AVG(price),2) AS mean_unit_price,ROUND(AVG(age),1) AS mean_age FROM properties\nGROUP BY mrt_band\nORDER BY AVG(distance)",
+  "unit": "10,000 New Taiwan dollars per ping; 1 ping \u2248 3.3 m\u00b2. Not total property price.",
+  "source": "Yeh, I. (2018). Real Estate Valuation. UCI. DOI: 10.24432/C5J30W. CC BY 4.0.",
+  "checks": {
+    "no_missing": true,
+    "unique_record_ids": true,
+    "nonnegative_distance_age_stores": true,
+    "positive_prices": true
+  },
+  "limitations": [
+    "Historical Sindian District sample, not a current or representative US housing market.",
+    "Distance/price association is descriptive and does not establish causation.",
+    "No appraisal model or individual investment recommendation.",
+    "Filtered samples can be small; show sample sizes."
+  ]
+}
